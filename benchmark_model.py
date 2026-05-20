@@ -1,6 +1,6 @@
 from sklearn.model_selection import StratifiedKFold, cross_val_score, GridSearchCV
 from sklearn.neighbors import KNeighborsClassifier
-
+from sklearn.tree import DecisionTreeClassifier
 
 
 def find_optimal_params(
@@ -39,6 +39,10 @@ def find_optimal_model(
 	
 	dict_parms_per_model = {
 		"KNeighborsClassifier": (KNeighborsClassifier, {'n_neighbors': list(range(1, 100, 2))}),
+		"DecisionTreeClassifier": (DecisionTreeClassifier, {'criterion': ['gini', 'entropy'],
+														 'max_depth': [None, 10, 20, 30, 40, 50],
+														 'min_samples_split': [2, 5, 10],
+														 'min_samples_leaf': [1, 2, 4]})
 	}
 
 	best_score = -float("inf")
