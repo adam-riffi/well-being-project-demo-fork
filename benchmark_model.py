@@ -1,3 +1,4 @@
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import StratifiedKFold, cross_val_score, GridSearchCV
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.tree import DecisionTreeClassifier
@@ -42,7 +43,12 @@ def find_optimal_model(
 		"DecisionTreeClassifier": (DecisionTreeClassifier, {'criterion': ['gini', 'entropy'],
 														 'max_depth': [None, 10, 20, 30, 40, 50],
 														 'min_samples_split': [2, 5, 10],
-														 'min_samples_leaf': [1, 2, 4]})
+														 'min_samples_leaf': [1, 2, 4]}),
+		"RandomForestClassifier": (RandomForestClassifier, {'n_estimators': [100, 200, 300],
+														 'criterion': ['gini', 'entropy'],
+														 'max_depth': [None, 10, 20, 30, 40, 50],
+														 'min_samples_split': [2, 5, 10],
+														 'min_samples_leaf': [1, 2, 4]}),
 	}
 
 	best_score = -float("inf")
